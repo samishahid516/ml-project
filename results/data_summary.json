@@ -1,0 +1,83 @@
+{
+  "source_name": "AMD_longitudinal_MEH_v4.csv",
+  "source_sha256": "a939cc4b6f3a43ae39f07da49c2af2712caff14c14905605f3e7d2bde9990f97",
+  "source_rows": 169716,
+  "removed_missing_label_or_id": 27975,
+  "removed_duplicate_rows": 211,
+  "usable_rows": 141530,
+  "unique_ids": 3358,
+  "ids_with_both_eye_values": 3355,
+  "ids_with_multiple_rows": 3358,
+  "excluded_columns": [],
+  "features": [
+    "DaysSinceBaseline",
+    "Neurosensory",
+    "RPE",
+    "IRF",
+    "SRF",
+    "SHRM",
+    "Drusenoid_PED",
+    "Serous_PED",
+    "Fibrovascular_PED",
+    "grouped_age",
+    "Gender",
+    "grouped_ethnicity",
+    "Eye",
+    "FirstTreatedEye"
+  ],
+  "seed": 42,
+  "holdout_fold": 0,
+  "overlapping_ids": 0,
+  "train": {
+    "rows": 113229,
+    "ids": 2679,
+    "class_counts": {
+      "ge70": 52375,
+      "53-69": 28599,
+      "0-35": 19595,
+      "36-52": 12660
+    },
+    "missing_counts": {
+      "DaysSinceBaseline": 0,
+      "Neurosensory": 20879,
+      "RPE": 20879,
+      "IRF": 20879,
+      "SRF": 20879,
+      "SHRM": 20879,
+      "Drusenoid_PED": 20879,
+      "Serous_PED": 20879,
+      "Fibrovascular_PED": 20879,
+      "grouped_age": 0,
+      "Gender": 0,
+      "grouped_ethnicity": 0,
+      "Eye": 0,
+      "FirstTreatedEye": 0
+    }
+  },
+  "test": {
+    "rows": 28301,
+    "ids": 679,
+    "class_counts": {
+      "ge70": 13088,
+      "53-69": 7150,
+      "0-35": 4898,
+      "36-52": 3165
+    },
+    "missing_counts": {
+      "DaysSinceBaseline": 0,
+      "Neurosensory": 5319,
+      "RPE": 5319,
+      "IRF": 5319,
+      "SRF": 5319,
+      "SHRM": 5319,
+      "Drusenoid_PED": 5319,
+      "Serous_PED": 5319,
+      "Fibrovascular_PED": 5319,
+      "grouped_age": 10,
+      "Gender": 0,
+      "grouped_ethnicity": 0,
+      "Eye": 0,
+      "FirstTreatedEye": 0
+    }
+  }
+}

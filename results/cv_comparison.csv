@@ -1,0 +1,5 @@
+model,macro_f1,macro_f1_sd,balanced_accuracy,accuracy,parameters
+Random forest,0.45576743770598027,0.011238722069059254,0.46691617057413026,0.5205918435761087,"{'model__class_weight': 'balanced_subsample', 'model__max_depth': 20, 'model__min_samples_leaf': 8}"
+Histogram gradient boosting,0.4526491844122852,0.010587114432538151,0.4733154089931767,0.5076621814426445,"{'model__class_weight': 'balanced', 'model__max_leaf_nodes': 15, 'model__min_samples_leaf': 35}"
+Logistic regression,0.42012517173464553,0.009077695012357785,0.4511965839501381,0.4795070093160486,"{'model__C': 0.5, 'model__class_weight': 'balanced'}"
+Majority baseline,0.15813325227884603,3.1678136054132726e-05,0.25,0.46255816813610773,{}

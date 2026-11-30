@@ -1,0 +1,203 @@
+{
+  "selected_model": "Random forest",
+  "selection_metric": "mean grouped CV macro-F1",
+  "fold_count": 5,
+  "cv_seed": 43,
+  "fold_audit": [
+    {
+      "fold": 1,
+      "validation": {
+        "rows": 22642,
+        "ids": 544,
+        "class_counts": {
+          "ge70": 10472,
+          "53-69": 5719,
+          "0-35": 3919,
+          "36-52": 2532
+        },
+        "missing_counts": {
+          "DaysSinceBaseline": 0,
+          "Neurosensory": 4198,
+          "RPE": 4198,
+          "IRF": 4198,
+          "SRF": 4198,
+          "SHRM": 4198,
+          "Drusenoid_PED": 4198,
+          "Serous_PED": 4198,
+          "Fibrovascular_PED": 4198,
+          "grouped_age": 0,
+          "Gender": 0,
+          "grouped_ethnicity": 0,
+          "Eye": 0,
+          "FirstTreatedEye": 0
+        }
+      },
+      "shared_ids": 0
+    },
+    {
+      "fold": 2,
+      "validation": {
+        "rows": 22650,
+        "ids": 530,
+        "class_counts": {
+          "ge70": 10483,
+          "53-69": 5718,
+          "0-35": 3918,
+          "36-52": 2531
+        },
+        "missing_counts": {
+          "DaysSinceBaseline": 0,
+          "Neurosensory": 4042,
+          "RPE": 4042,
+          "IRF": 4042,
+          "SRF": 4042,
+          "SHRM": 4042,
+          "Drusenoid_PED": 4042,
+          "Serous_PED": 4042,
+          "Fibrovascular_PED": 4042,
+          "grouped_age": 0,
+          "Gender": 0,
+          "grouped_ethnicity": 0,
+          "Eye": 0,
+          "FirstTreatedEye": 0
+        }
+      },
+      "shared_ids": 0
+    },
+    {
+      "fold": 3,
+      "validation": {
+        "rows": 22649,
+        "ids": 532,
+        "class_counts": {
+          "ge70": 10474,
+          "53-69": 5723,
+          "0-35": 3920,
+          "36-52": 2532
+        },
+        "missing_counts": {
+          "DaysSinceBaseline": 0,
+          "Neurosensory": 4057,
+          "RPE": 4057,
+          "IRF": 4057,
+          "SRF": 4057,
+          "SHRM": 4057,
+          "Drusenoid_PED": 4057,
+          "Serous_PED": 4057,
+          "Fibrovascular_PED": 4057,
+          "grouped_age": 0,
+          "Gender": 0,
+          "grouped_ethnicity": 0,
+          "Eye": 0,
+          "FirstTreatedEye": 0
+        }
+      },
+      "shared_ids": 0
+    },
+    {
+      "fold": 4,
+      "validation": {
+        "rows": 22642,
+        "ids": 537,
+        "class_counts": {
+          "ge70": 10472,
+          "53-69": 5719,
+          "0-35": 3919,
+          "36-52": 2532
+        },
+        "missing_counts": {
+          "DaysSinceBaseline": 0,
+          "Neurosensory": 4207,
+          "RPE": 4207,
+          "IRF": 4207,
+          "SRF": 4207,
+          "SHRM": 4207,
+          "Drusenoid_PED": 4207,
+          "Serous_PED": 4207,
+          "Fibrovascular_PED": 4207,
+          "grouped_age": 0,
+          "Gender": 0,
+          "grouped_ethnicity": 0,
+          "Eye": 0,
+          "FirstTreatedEye": 0
+        }
+      },
+      "shared_ids": 0
+    },
+    {
+      "fold": 5,
+      "validation": {
+        "rows": 22646,
+        "ids": 536,
+        "class_counts": {
+          "ge70": 10474,
+          "53-69": 5720,
+          "0-35": 3919,
+          "36-52": 2533
+        },
+        "missing_counts": {
+          "DaysSinceBaseline": 0,
+          "Neurosensory": 4375,
+          "RPE": 4375,
+          "IRF": 4375,
+          "SRF": 4375,
+          "SHRM": 4375,
+          "Drusenoid_PED": 4375,
+          "Serous_PED": 4375,
+          "Fibrovascular_PED": 4375,
+          "grouped_age": 0,
+          "Gender": 0,
+          "grouped_ethnicity": 0,
+          "Eye": 0,
+          "FirstTreatedEye": 0
+        }
+      },
+      "shared_ids": 0
+    }
+  ],
+  "comparison": [
+    {
+      "model": "Random forest",
+      "macro_f1": 0.45576743770598027,
+      "macro_f1_sd": 0.011238722069059254,
+      "balanced_accuracy": 0.46691617057413026,
+      "accuracy": 0.5205918435761087,
+      "parameters": {
+        "model__class_weight": "balanced_subsample",
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 8
+      }
+    },
+    {
+      "model": "Histogram gradient boosting",
+      "macro_f1": 0.4526491844122852,
+      "macro_f1_sd": 0.010587114432538151,
+      "balanced_accuracy": 0.4733154089931767,
+      "accuracy": 0.5076621814426445,
+      "parameters": {
+        "model__class_weight": "balanced",
+        "model__max_leaf_nodes": 15,
+        "model__min_samples_leaf": 35
+      }
+    },
+    {
+      "model": "Logistic regression",
+      "macro_f1": 0.42012517173464553,
+      "macro_f1_sd": 0.009077695012357785,
+      "balanced_accuracy": 0.4511965839501381,
+      "accuracy": 0.4795070093160486,
+      "parameters": {
+        "model__C": 0.5,
+        "model__class_weight": "balanced"
+      }
+    },
+    {
+      "model": "Majority baseline",
+      "macro_f1": 0.15813325227884603,
+      "macro_f1_sd": 3.1678136054132726e-05,
+      "balanced_accuracy": 0.25,
+      "accuracy": 0.46255816813610773,
+      "parameters": {}
+    }
+  ]
+}
