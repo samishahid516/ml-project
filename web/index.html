@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d16">
+  <title>RetinaLab | Visual Acuity Classifier</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#predict" aria-label="RetinaLab prediction workspace">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Retina<span class="brand-lab">Lab</span></span>
+      </a>
+      <nav aria-label="Workspace">
+        <a class="nav-item" data-page="predict" href="#predict" aria-current="page">
+          <span class="nav-icon target-icon" aria-hidden="true"></span> Prediction
+        </a>
+        <a class="nav-item" data-page="performance" href="#performance">
+          <span class="nav-icon chart-icon" aria-hidden="true"></span> Model performance
+        </a>
+      </nav>
+      <div class="sidebar-footer"><span class="local-dot"></span> Local lab workspace</div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="topline">
+        <p>Bahria University <span class="top-separator"></span> Machine Learning Lab</p>
+        <div class="status"><span class="status-dot" id="status-dot"></span><span id="status">Loading model</span></div>
+      </div>
+
+      <div id="prediction-page">
+        <header class="hero">
+          <div class="hero-visual" aria-hidden="true"></div>
+          <div class="hero-text">
+            <h1>Visual acuity<br class="hero-break"> <span>classification</span></h1>
+            <p>Enter visit details and retinal measurements to estimate the visual acuity group.</p>
+          </div>
+        </header>
+        <div class="work-grid">
+          <form class="panel form-panel" id="measurements">
+            <div class="panel-head">
+              <div><h2>Patient and retinal inputs</h2><p>Leave unavailable measurements blank.</p></div>
+              <button class="button subtle" id="load-example" type="button" disabled>Load example</button>
+            </div>
+            <fieldset><legend>Visit details</legend><div class="fields" id="visit-fields"></div></fieldset>
+            <fieldset><legend>OCT biomarkers</legend><div class="fields" id="oct-fields"></div></fieldset>
+            <p id="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="button primary" id="predict-button" type="submit" disabled>Predict VA group <span aria-hidden="true">↗</span></button>
+              <button class="button clear" type="reset">Clear</button>
+            </div>
+          </form>
+
+          <aside class="result-side" aria-label="Prediction result">
+            <section class="panel result-panel" aria-live="polite">
+              <h2>Prediction result</h2>
+              <div class="result-empty" id="result-empty">
+                <span class="result-icon" aria-hidden="true"></span>
+                <strong>Awaiting measurements</strong>
+                <p>Enter a retinal measurement to see the predicted group and class scores.</p>
+              </div>
+              <div id="result-body" hidden>
+                <div class="result-focus"><span>Predicted VA group</span><strong id="group-label"></strong></div>
+                <div class="scores" id="scores"></div>
+                <p class="score-note" id="score-note"></p>
+              </div>
+            </section>
+            <section class="panel model-panel">
+              <h2>Model</h2>
+              <p class="model-name" id="model-name">Loading…</p>
+              <a href="#performance" class="plain-link">View model performance <span aria-hidden="true">↗</span></a>
+            </section>
+            <p class="workspace-note">For the lab demonstration. Inputs stay on this computer.</p>
+          </aside>
+        </div>
+      </div>
+
+      <section id="performance-page" hidden>
+        <header class="hero performance-hero">
+          <div class="hero-visual" aria-hidden="true"></div>
+          <div class="hero-text"><h1>Model <span>performance</span></h1>
+            <p>Grouped validation and results from the held-out IDs.</p></div>
+        </header>
+        <div class="performance-grid" id="performance-content"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
