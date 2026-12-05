@@ -22,7 +22,8 @@ WEB = ROOT / "web"
 PAGES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
          "/app.js": ("app.js", "text/javascript")}
 CHARTS = {"/charts/confusion.png": "holdout_confusion_matrix.png",
-          "/charts/comparison.png": "grouped_cv_comparison.png"}
+          "/charts/comparison.png": "grouped_cv_comparison.png",
+          "/charts/roc.png": "holdout_roc.png"}
 
 
 class Predictor:

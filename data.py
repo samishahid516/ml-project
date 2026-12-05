@@ -9,6 +9,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
+DATA_DIR = ROOT / "data"
 GROUP = "ID"
 TARGET = "grouped_VA"
 SEED = 42
@@ -35,6 +36,13 @@ NUMERIC = [DAYS, *BIOMARKERS]
 CATEGORICAL = list(DEMOGRAPHICS)
 FEATURES = [*NUMERIC, *CATEGORICAL]
 COLUMNS = [GROUP, TARGET, *FEATURES]
+
+
+def default_split_paths():
+    preferred = (DATA_DIR / "Train.csv", DATA_DIR / "test.csv")
+    if any(path.is_file() for path in preferred):
+        return preferred
+    return ROOT / "Train.csv", ROOT / "test.csv"
 
 
 def sha256_file(path):

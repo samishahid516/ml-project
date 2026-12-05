@@ -98,12 +98,21 @@ function showPerformance() {
     const test = workspace.holdout;
     holdout.append(element('p', `${test.test_rows.toLocaleString()} observations · ${test.test_ids.toLocaleString()} held-out IDs · ${test.overlapping_ids} shared IDs`));
     const metrics = element('div', undefined, 'metrics-strip');
-    Object.entries({ macro_f1: 'Macro-F1', balanced_accuracy: 'Balanced accuracy', accuracy: 'Accuracy' })
+    Object.entries({
+      macro_f1: 'Macro-F1',
+      macro_precision: 'Macro precision',
+      macro_recall: 'Macro recall',
+      macro_roc_auc_ovr: 'Macro ROC AUC',
+      accuracy: 'Accuracy',
+    })
+      .filter(([key]) => Number.isFinite(test.scores[key]))
       .forEach(([key, label]) => {
         const card = element('div', undefined, 'metric');
-        const interval = test.intervals_95_percent[key].map((score) => (score * 100).toFixed(1));
-        card.append(element('span', label), element('strong', `${(test.scores[key] * 100).toFixed(1)}%`),
-          element('small', `95% CI ${interval[0]}–${interval[1]}%`));
+        card.append(element('span', label), element('strong', `${(test.scores[key] * 100).toFixed(1)}%`));
+        const interval = test.intervals_95_percent[key];
+        if (interval) {
+          card.append(element('small', `95% CI ${(interval[0] * 100).toFixed(1)}–${(interval[1] * 100).toFixed(1)}%`));
+        }
         metrics.append(card);
       });
     holdout.append(metrics);
@@ -139,6 +148,15 @@ function showPerformance() {
     image.alt = 'Holdout confusion matrix showing observed and predicted VA group counts.';
     confusion.append(image);
     target.append(confusion);
+
+    if (Number.isFinite(workspace.holdout.scores.macro_roc_auc_ovr)) {
+      const roc = panel('One-vs-rest ROC curves');
+      const rocImage = element('img');
+      rocImage.src = '/charts/roc.png';
+      rocImage.alt = 'Held-out one-vs-rest ROC curves for each visual acuity group.';
+      roc.append(rocImage);
+      target.append(roc);
+    }
   }
 }
 

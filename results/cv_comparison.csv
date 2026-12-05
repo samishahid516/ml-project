@@ -1,5 +1,9 @@
 model,macro_f1,macro_f1_sd,balanced_accuracy,accuracy,parameters
-Random forest,0.45576743770598027,0.011238722069059254,0.46691617057413026,0.5205918435761087,"{'model__class_weight': 'balanced_subsample', 'model__max_depth': 20, 'model__min_samples_leaf': 8}"
-Histogram gradient boosting,0.4526491844122852,0.010587114432538151,0.4733154089931767,0.5076621814426445,"{'model__class_weight': 'balanced', 'model__max_leaf_nodes': 15, 'model__min_samples_leaf': 35}"
-Logistic regression,0.42012517173464553,0.009077695012357785,0.4511965839501381,0.4795070093160486,"{'model__C': 0.5, 'model__class_weight': 'balanced'}"
-Majority baseline,0.15813325227884603,3.1678136054132726e-05,0.25,0.46255816813610773,{}
+Random forest,0.4568123587673722,0.013913906734698025,0.47560302881987904,0.5056047564360826,"{'model__class_weight': 'balanced_subsample', 'model__max_depth': 12, 'model__min_samples_leaf': 16}"
+Histogram gradient boosting,0.4524732012446722,0.013242998589231357,0.47511198167095187,0.5046744361974216,"{'model__class_weight': 'balanced', 'model__max_leaf_nodes': 15, 'model__min_samples_leaf': 35}"
+Decision tree,0.42753644120750645,0.009869987620485507,0.44988801607984297,0.4708692795748072,"{'model__class_weight': 'balanced', 'model__max_depth': 8}"
+Logistic regression,0.41951079072960873,0.014159257133054172,0.449148927834529,0.47877975453533733,"{'model__C': 2.0, 'model__class_weight': 'balanced'}"
+K-nearest neighbors,0.4097470764112538,0.006136727770227897,0.4116582555576446,0.5123054565745095,{'model__n_neighbors': 15}
+Linear support vector machine,0.3412738838583841,0.0039681147010786335,0.37918602610109786,0.5357760899672627,{'model__estimator__C': 2.0}
+Naive Bayes,0.29254642713626733,0.03331448973377691,0.35929830573809507,0.3541369359323042,{'model__var_smoothing': 1e-06}
+Majority baseline,0.15845049246530946,1.952777859951008e-05,0.25,0.4639166229325372,{}

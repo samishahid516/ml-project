@@ -1,40 +1,60 @@
 # ML Project
 
-RetinaLab is a Python project for training and evaluating grouped machine-learning models on retinal study data. The repository contains the implementation, aggregate evaluation results, and web interface. Clinical datasets, trained checkpoints, and reports are not included.
+RetinaLab is a Python project for training and evaluating grouped machine-learning models on retinal study data. It uses patient-ID-disjoint splits and grouped cross-validation, creates exploratory plots, saves the selected preprocessing-and-model pipeline, evaluates it on a held-out test set, and provides a local browser-based prediction interface. Clinical datasets, trained checkpoints, and reports are not included.
 
 ## Setup on Windows
 
-Use Python 3.12. Obtain the project data through an authorized source, then place `Train.csv` and `test.csv` in this folder. These data files are ignored by Git because they contain clinical and demographic information. To train:
+Use Python 3.12 and install the dependencies:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Obtain the original dataset through an authorized source and save it as `data\dataset.csv`. The `data\` folder is ignored by Git because the source and split files contain clinical and demographic information. Create the split with:
+
+```powershell
+.\.venv\Scripts\python.exe prepare_data.py
+```
+
+The preparation step removes exact duplicate rows and records missing the patient ID or VA target, then uses `GroupShuffleSplit` to create `data\Train.csv` and `data\test.csv`. The split targets 80% of patient IDs for training and 20% for testing; because patients can have different numbers of records, the row counts may not be exactly 80/20. It verifies there are no shared IDs and that every VA group appears in both sets. The audit is saved to `results\data_summary.json`.
+
+The training and evaluation scripts use both split files from `data\` when either one exists there. If neither exists, they continue to support the repository's existing root-level `Train.csv` and `test.csv` files. Train and tune the models using:
+
+```powershell
 .\.venv\Scripts\python.exe train.py
 ```
 
-The training script writes the selected checkpoint to `models\best_model.joblib`. Evaluate it with:
+The requested six core model families—Naive Bayes, logistic regression, K-nearest neighbors, decision tree, support vector machine, and random forest—are included. The project also retains histogram gradient boosting and a majority-class baseline, for eight candidates total. Five-fold `StratifiedGroupKFold` selects the winner by mean grouped cross-validation macro-F1. Missing values are imputed, categorical features are one-hot encoded, and numeric inputs are scaled where appropriate. The selected estimator and fitted preprocessing are saved together in `models\best_model.joblib`.
+
+Training EDA figures are generated from the training partition and saved under `results\`:
+
+- `class_distribution.png` — record counts by VA group.
+- `missing_values.png` — missing-value percentages by feature.
+- `correlation_heatmap.png` — Spearman correlations among numeric features and the ordinal VA-group rank (`0-35` through `ge70`).
+- `histograms.png` — distributions of days since baseline and selected OCT biomarkers; biomarker counts use `log10(1 + count)` for readability.
+- `boxplots.png` — selected OCT biomarker values by VA group, also shown on the `log10(1 + count)` scale.
+- `grouped_cv_comparison.png` — grouped validation macro-F1 for the candidate models.
+
+Evaluate the selected model on the untouched, ID-disjoint holdout with:
 
 ```powershell
 .\.venv\Scripts\python.exe test.py
 ```
 
-Run the local inference interface with:
+Evaluation includes accuracy, macro precision/recall/F1, per-class scores, group-bootstrap confidence intervals, a confusion matrix, per-class metrics, and one-vs-rest ROC curves. These figures are also saved under `results\`. Run the local inference interface with:
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
 
-To create train/test splits from an authorized source dataset:
-
-```powershell
-.\.venv\Scripts\python.exe prepare_data.py --input .\path\to\authorized_dataset.csv
-```
+The GUI runs locally in a browser and accepts patient/visit details and retinal measurements. It displays the predicted `grouped_VA`, class scores, and held-out model performance.
 
 Dataset files, model checkpoints, and virtual environments are ignored by Git. Do not publish data unless you have permission to share it.
 
 ## Results
 
-The `results/` folder contains aggregate grouped-validation and held-out evaluation metrics, tables, and plots. It does not contain individual-level records.
+The `results/` folder contains grouped-validation and held-out evaluation metrics, tables, and figures. It does not contain individual-level records.
 
 ## GUI screenshots
 

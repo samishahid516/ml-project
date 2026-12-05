@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 /Train.csv
 /test.csv
+/data/
 /dataset/
 models/
 

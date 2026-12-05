@@ -6,12 +6,13 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
 from threadpoolctl import threadpool_limits
 
-from data import BIOMARKERS, FEATURES, GROUP, ROOT, SEED, TARGET, read_split, sha256_file
+from data import BIOMARKERS, FEATURES, GROUP, ROOT, SEED, TARGET, default_split_paths
+from data import read_split, sha256_file
 from data import verify_partitions, write_json
-from visualize import plot_confusion, plot_per_class
+from visualize import plot_confusion, plot_per_class, plot_roc
 
 
 def divide(numerator, denominator):
@@ -27,6 +28,7 @@ def scores_from_matrix(matrix):
         "accuracy": divide(true_positives.sum(axis=-1), actual_total.sum(axis=-1)),
         "balanced_accuracy": divide(true_positives, actual_total).mean(axis=-1),
         "macro_precision": divide(true_positives, predicted_total).mean(axis=-1),
+        "macro_recall": divide(true_positives, actual_total).mean(axis=-1),
         "macro_f1": divide(2 * true_positives, actual_total + predicted_total).mean(axis=-1),
         "weighted_f1": divide((divide(2 * true_positives, actual_total + predicted_total)
                                 * actual_total).sum(axis=-1), actual_total.sum(axis=-1)),
@@ -44,7 +46,8 @@ def cluster_intervals(y, predicted, groups, labels, repeats=1000):
     sampled = group_matrices[draws].sum(axis=1)
     scores = scores_from_matrix(sampled)
     return {name: np.quantile(scores[name], [0.025, 0.975]).tolist()
-            for name in ["accuracy", "balanced_accuracy", "macro_f1"]}
+            for name in ["accuracy", "balanced_accuracy", "macro_precision",
+                         "macro_recall", "macro_f1"]}
 
 
 def evaluate(train_path, test_path, model_path, output_dir):
@@ -58,14 +61,24 @@ def evaluate(train_path, test_path, model_path, output_dir):
     labels = info["classes"]
     if set(labels) != set(test[TARGET]):
         raise ValueError("The checkpoint classes disagree with test.csv.")
+    if [str(label) for label in pipeline.classes_] != labels:
+        raise ValueError("The checkpoint class order is inconsistent with its metadata.")
     y = test[TARGET].astype(str)
     with threadpool_limits(limits=4):
         predicted = pipeline.predict(test[FEATURES])
+        probabilities = pipeline.predict_proba(test[FEATURES])
 
     cm = confusion_matrix(y, predicted, labels=labels)
     report = classification_report(y, predicted, labels=labels, zero_division=0, output_dict=True)
-    per_class = [{"class": label, **report[label]} for label in labels]
+    per_class = [
+        {"class": label, **report[label],
+         "roc_auc": float(roc_auc_score(y.eq(label), probabilities[:, index]))}
+        for index, label in enumerate(labels)
+    ]
     scores = {name: float(value) for name, value in scores_from_matrix(cm).items()}
+    scores["macro_roc_auc_ovr"] = float(
+        roc_auc_score(y, probabilities, labels=labels, multi_class="ovr", average="macro")
+    )
     intervals = cluster_intervals(y, predicted, test[GROUP], labels)
     has_oct = test[list(BIOMARKERS)].notna().any(axis=1).to_numpy()
     correct = y.to_numpy() == predicted
@@ -97,16 +110,22 @@ def evaluate(train_path, test_path, model_path, output_dir):
     )
     plot_confusion(cm, labels, results)
     plot_per_class(per_class, results)
+    plot_roc(y, probabilities, labels, results)
     print(f"{info['model']}  |  {len(test):,} held-out rows in {test[GROUP].nunique():,} groups")
-    for key in ("accuracy", "balanced_accuracy", "macro_f1"):
-        low, high = intervals[key]
-        print(f"{key:18s} {scores[key]:.4f}  (95% group-bootstrap CI {low:.4f} to {high:.4f})")
+    for key in ("accuracy", "macro_precision", "macro_recall", "macro_f1",
+                "macro_roc_auc_ovr", "balanced_accuracy"):
+        if key in intervals:
+            low, high = intervals[key]
+            print(f"{key:18s} {scores[key]:.4f}  (95% group-bootstrap CI {low:.4f} to {high:.4f})")
+        else:
+            print(f"{key:18s} {scores[key]:.4f}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train", type=Path, default=ROOT / "Train.csv")
-    parser.add_argument("--test", type=Path, default=ROOT / "test.csv")
+    default_train, default_test = default_split_paths()
+    parser.add_argument("--train", type=Path, default=default_train)
+    parser.add_argument("--test", type=Path, default=default_test)
     parser.add_argument("--model", type=Path, default=ROOT / "models" / "best_model.joblib")
     parser.add_argument("--output-dir", type=Path, default=ROOT)
     args = parser.parse_args()

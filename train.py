@@ -8,17 +8,23 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.compose import ColumnTransformer
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.naive_bayes import GaussianNB
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, make_scorer
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import LinearSVC
+from sklearn.tree import DecisionTreeClassifier
 from threadpoolctl import threadpool_limits
 
-from data import CATEGORICAL, FEATURES, GROUP, NUMERIC, ROOT, SEED, TARGET, form_fields
+from data import CATEGORICAL, FEATURES, GROUP, NUMERIC, ROOT, SEED, TARGET, default_split_paths
+from data import form_fields
 from data import read_split, sha256_file, split_summary, write_json
 from visualize import plot_cv, plot_eda
 
@@ -44,8 +50,17 @@ def preprocessing(linear=False):
 def candidates(jobs):
     return [
         ("Majority baseline", DummyClassifier(strategy="most_frequent"), False, {}),
+        ("Naive Bayes", GaussianNB(), True,
+         {"model__var_smoothing": [1e-9, 1e-6]}),
         ("Logistic regression", LogisticRegression(max_iter=800, random_state=SEED), True,
          {"model__C": [0.5, 2.0], "model__class_weight": [None, "balanced"]}),
+        ("K-nearest neighbors", KNeighborsClassifier(n_jobs=jobs),
+         True, {"model__n_neighbors": [5, 15]}),
+        ("Decision tree", DecisionTreeClassifier(random_state=SEED), False,
+         {"model__max_depth": [8, 16, None], "model__class_weight": [None, "balanced"]}),
+        ("Linear support vector machine", CalibratedClassifierCV(
+            estimator=LinearSVC(random_state=SEED, max_iter=5000), cv=3
+        ), True, {"model__estimator__C": [0.5, 2.0]}),
         ("Random forest", RandomForestClassifier(n_estimators=128, random_state=SEED, n_jobs=jobs), False,
          [
              {"model__max_depth": [12], "model__min_samples_leaf": [16],
@@ -166,7 +181,8 @@ def train_models(train_path, output_dir, jobs=4):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train", type=Path, default=ROOT / "Train.csv")
+    default_train, _ = default_split_paths()
+    parser.add_argument("--train", type=Path, default=default_train)
     parser.add_argument("--output-dir", type=Path, default=ROOT)
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()

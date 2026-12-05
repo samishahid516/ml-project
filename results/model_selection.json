@@ -7,24 +7,24 @@
     {
       "fold": 1,
       "validation": {
-        "rows": 22642,
+        "rows": 22783,
         "ids": 544,
         "class_counts": {
-          "ge70": 10472,
-          "53-69": 5719,
-          "0-35": 3919,
-          "36-52": 2532
+          "ge70": 10567,
+          "53-69": 5735,
+          "0-35": 3985,
+          "36-52": 2496
         },
         "missing_counts": {
           "DaysSinceBaseline": 0,
-          "Neurosensory": 4198,
-          "RPE": 4198,
-          "IRF": 4198,
-          "SRF": 4198,
-          "SHRM": 4198,
-          "Drusenoid_PED": 4198,
-          "Serous_PED": 4198,
-          "Fibrovascular_PED": 4198,
+          "Neurosensory": 4630,
+          "RPE": 4630,
+          "IRF": 4630,
+          "SRF": 4630,
+          "SHRM": 4630,
+          "Drusenoid_PED": 4630,
+          "Serous_PED": 4630,
+          "Fibrovascular_PED": 4630,
           "grouped_age": 0,
           "Gender": 0,
           "grouped_ethnicity": 0,
@@ -37,24 +37,24 @@
     {
       "fold": 2,
       "validation": {
-        "rows": 22650,
-        "ids": 530,
+        "rows": 22780,
+        "ids": 529,
         "class_counts": {
-          "ge70": 10483,
-          "53-69": 5718,
-          "0-35": 3918,
-          "36-52": 2531
+          "ge70": 10569,
+          "53-69": 5732,
+          "0-35": 3982,
+          "36-52": 2497
         },
         "missing_counts": {
           "DaysSinceBaseline": 0,
-          "Neurosensory": 4042,
-          "RPE": 4042,
-          "IRF": 4042,
-          "SRF": 4042,
-          "SHRM": 4042,
-          "Drusenoid_PED": 4042,
-          "Serous_PED": 4042,
-          "Fibrovascular_PED": 4042,
+          "Neurosensory": 4081,
+          "RPE": 4081,
+          "IRF": 4081,
+          "SRF": 4081,
+          "SHRM": 4081,
+          "Drusenoid_PED": 4081,
+          "Serous_PED": 4081,
+          "Fibrovascular_PED": 4081,
           "grouped_age": 0,
           "Gender": 0,
           "grouped_ethnicity": 0,
@@ -67,25 +67,25 @@
     {
       "fold": 3,
       "validation": {
-        "rows": 22649,
-        "ids": 532,
+        "rows": 22773,
+        "ids": 545,
         "class_counts": {
-          "ge70": 10474,
-          "53-69": 5723,
-          "0-35": 3920,
-          "36-52": 2532
+          "ge70": 10565,
+          "53-69": 5732,
+          "0-35": 3981,
+          "36-52": 2495
         },
         "missing_counts": {
           "DaysSinceBaseline": 0,
-          "Neurosensory": 4057,
-          "RPE": 4057,
-          "IRF": 4057,
-          "SRF": 4057,
-          "SHRM": 4057,
-          "Drusenoid_PED": 4057,
-          "Serous_PED": 4057,
-          "Fibrovascular_PED": 4057,
-          "grouped_age": 0,
+          "Neurosensory": 3924,
+          "RPE": 3924,
+          "IRF": 3924,
+          "SRF": 3924,
+          "SHRM": 3924,
+          "Drusenoid_PED": 3924,
+          "Serous_PED": 3924,
+          "Fibrovascular_PED": 3924,
+          "grouped_age": 10,
           "Gender": 0,
           "grouped_ethnicity": 0,
           "Eye": 0,
@@ -97,24 +97,24 @@
     {
       "fold": 4,
       "validation": {
-        "rows": 22642,
-        "ids": 537,
+        "rows": 22778,
+        "ids": 536,
         "class_counts": {
-          "ge70": 10472,
-          "53-69": 5719,
-          "0-35": 3919,
-          "36-52": 2532
+          "ge70": 10570,
+          "53-69": 5731,
+          "0-35": 3982,
+          "36-52": 2495
         },
         "missing_counts": {
           "DaysSinceBaseline": 0,
-          "Neurosensory": 4207,
-          "RPE": 4207,
-          "IRF": 4207,
-          "SRF": 4207,
-          "SHRM": 4207,
-          "Drusenoid_PED": 4207,
-          "Serous_PED": 4207,
-          "Fibrovascular_PED": 4207,
+          "Neurosensory": 4152,
+          "RPE": 4152,
+          "IRF": 4152,
+          "SRF": 4152,
+          "SHRM": 4152,
+          "Drusenoid_PED": 4152,
+          "Serous_PED": 4152,
+          "Fibrovascular_PED": 4152,
           "grouped_age": 0,
           "Gender": 0,
           "grouped_ethnicity": 0,
@@ -127,24 +127,24 @@
     {
       "fold": 5,
       "validation": {
-        "rows": 22646,
-        "ids": 536,
+        "rows": 22775,
+        "ids": 532,
         "class_counts": {
-          "ge70": 10474,
-          "53-69": 5720,
-          "0-35": 3919,
-          "36-52": 2533
+          "ge70": 10564,
+          "53-69": 5733,
+          "0-35": 3982,
+          "36-52": 2496
         },
         "missing_counts": {
           "DaysSinceBaseline": 0,
-          "Neurosensory": 4375,
-          "RPE": 4375,
-          "IRF": 4375,
-          "SRF": 4375,
-          "SHRM": 4375,
-          "Drusenoid_PED": 4375,
-          "Serous_PED": 4375,
-          "Fibrovascular_PED": 4375,
+          "Neurosensory": 4441,
+          "RPE": 4441,
+          "IRF": 4441,
+          "SRF": 4441,
+          "SHRM": 4441,
+          "Drusenoid_PED": 4441,
+          "Serous_PED": 4441,
+          "Fibrovascular_PED": 4441,
           "grouped_age": 0,
           "Gender": 0,
           "grouped_ethnicity": 0,
@@ -158,22 +158,22 @@
   "comparison": [
     {
       "model": "Random forest",
-      "macro_f1": 0.45576743770598027,
-      "macro_f1_sd": 0.011238722069059254,
-      "balanced_accuracy": 0.46691617057413026,
-      "accuracy": 0.5205918435761087,
+      "macro_f1": 0.4568123587673722,
+      "macro_f1_sd": 0.013913906734698025,
+      "balanced_accuracy": 0.47560302881987904,
+      "accuracy": 0.5056047564360826,
       "parameters": {
         "model__class_weight": "balanced_subsample",
-        "model__max_depth": 20,
-        "model__min_samples_leaf": 8
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 16
       }
     },
     {
       "model": "Histogram gradient boosting",
-      "macro_f1": 0.4526491844122852,
-      "macro_f1_sd": 0.010587114432538151,
-      "balanced_accuracy": 0.4733154089931767,
-      "accuracy": 0.5076621814426445,
+      "macro_f1": 0.4524732012446722,
+      "macro_f1_sd": 0.013242998589231357,
+      "balanced_accuracy": 0.47511198167095187,
+      "accuracy": 0.5046744361974216,
       "parameters": {
         "model__class_weight": "balanced",
         "model__max_leaf_nodes": 15,
@@ -181,22 +181,63 @@
       }
     },
     {
-      "model": "Logistic regression",
-      "macro_f1": 0.42012517173464553,
-      "macro_f1_sd": 0.009077695012357785,
-      "balanced_accuracy": 0.4511965839501381,
-      "accuracy": 0.4795070093160486,
+      "model": "Decision tree",
+      "macro_f1": 0.42753644120750645,
+      "macro_f1_sd": 0.009869987620485507,
+      "balanced_accuracy": 0.44988801607984297,
+      "accuracy": 0.4708692795748072,
       "parameters": {
-        "model__C": 0.5,
+        "model__class_weight": "balanced",
+        "model__max_depth": 8
+      }
+    },
+    {
+      "model": "Logistic regression",
+      "macro_f1": 0.41951079072960873,
+      "macro_f1_sd": 0.014159257133054172,
+      "balanced_accuracy": 0.449148927834529,
+      "accuracy": 0.47877975453533733,
+      "parameters": {
+        "model__C": 2.0,
         "model__class_weight": "balanced"
       }
     },
     {
+      "model": "K-nearest neighbors",
+      "macro_f1": 0.4097470764112538,
+      "macro_f1_sd": 0.006136727770227897,
+      "balanced_accuracy": 0.4116582555576446,
+      "accuracy": 0.5123054565745095,
+      "parameters": {
+        "model__n_neighbors": 15
+      }
+    },
+    {
+      "model": "Linear support vector machine",
+      "macro_f1": 0.3412738838583841,
+      "macro_f1_sd": 0.0039681147010786335,
+      "balanced_accuracy": 0.37918602610109786,
+      "accuracy": 0.5357760899672627,
+      "parameters": {
+        "model__estimator__C": 2.0
+      }
+    },
+    {
+      "model": "Naive Bayes",
+      "macro_f1": 0.29254642713626733,
+      "macro_f1_sd": 0.03331448973377691,
+      "balanced_accuracy": 0.35929830573809507,
+      "accuracy": 0.3541369359323042,
+      "parameters": {
+        "model__var_smoothing": 1e-06
+      }
+    },
+    {
       "model": "Majority baseline",
-      "macro_f1": 0.15813325227884603,
-      "macro_f1_sd": 3.1678136054132726e-05,
+      "macro_f1": 0.15845049246530946,
+      "macro_f1_sd": 1.952777859951008e-05,
       "balanced_accuracy": 0.25,
-      "accuracy": 0.46255816813610773,
+      "accuracy": 0.4639166229325372,
       "parameters": {}
     }
   ]
