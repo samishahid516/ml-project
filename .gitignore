@@ -5,5 +5,6 @@ __pycache__/
 /test.csv
 /data/
 /dataset/
-models/
+/models/best_model.joblib
+/models/best_model.tmp
 

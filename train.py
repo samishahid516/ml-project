@@ -4,79 +4,18 @@ import argparse
 from pathlib import Path
 
 import joblib
-import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.compose import ColumnTransformer
-from sklearn.calibration import CalibratedClassifierCV
-from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-from sklearn.naive_bayes import GaussianNB
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, make_scorer
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.svm import LinearSVC
-from sklearn.tree import DecisionTreeClassifier
 from threadpoolctl import threadpool_limits
 
-from data import CATEGORICAL, FEATURES, GROUP, NUMERIC, ROOT, SEED, TARGET, default_split_paths
+from data import FEATURES, GROUP, ROOT, SEED, TARGET, default_split_paths
 from data import form_fields
 from data import read_split, sha256_file, split_summary, write_json
+from models import candidates, preprocessing
 from visualize import plot_cv, plot_eda
-
-
-def preprocessing(linear=False):
-    numeric_steps = [("impute", SimpleImputer(strategy="median", add_indicator=True,
-                                              keep_empty_features=True))]
-    if linear:
-        numeric_steps.extend([
-            ("compress", FunctionTransformer(np.arcsinh, feature_names_out="one-to-one")),
-            ("standardize", StandardScaler()),
-        ])
-    categorical = Pipeline([
-        ("impute", SimpleImputer(strategy="constant", fill_value="(Missing)")),
-        ("encode", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
-    ])
-    return ColumnTransformer([
-        ("numeric", Pipeline(numeric_steps), NUMERIC),
-        ("categorical", categorical, CATEGORICAL),
-    ])
-
-
-def candidates(jobs):
-    return [
-        ("Majority baseline", DummyClassifier(strategy="most_frequent"), False, {}),
-        ("Naive Bayes", GaussianNB(), True,
-         {"model__var_smoothing": [1e-9, 1e-6]}),
-        ("Logistic regression", LogisticRegression(max_iter=800, random_state=SEED), True,
-         {"model__C": [0.5, 2.0], "model__class_weight": [None, "balanced"]}),
-        ("K-nearest neighbors", KNeighborsClassifier(n_jobs=jobs),
-         True, {"model__n_neighbors": [5, 15]}),
-        ("Decision tree", DecisionTreeClassifier(random_state=SEED), False,
-         {"model__max_depth": [8, 16, None], "model__class_weight": [None, "balanced"]}),
-        ("Linear support vector machine", CalibratedClassifierCV(
-            estimator=LinearSVC(random_state=SEED, max_iter=5000), cv=3
-        ), True, {"model__estimator__C": [0.5, 2.0]}),
-        ("Random forest", RandomForestClassifier(n_estimators=128, random_state=SEED, n_jobs=jobs), False,
-         [
-             {"model__max_depth": [12], "model__min_samples_leaf": [16],
-              "model__class_weight": [None, "balanced_subsample"]},
-             {"model__max_depth": [20], "model__min_samples_leaf": [8],
-              "model__class_weight": ["balanced_subsample"]},
-         ]),
-        ("Histogram gradient boosting", HistGradientBoostingClassifier(
-            learning_rate=0.08, max_iter=180, early_stopping=False, random_state=SEED), False,
-         [
-             {"model__max_leaf_nodes": [15], "model__min_samples_leaf": [35],
-              "model__class_weight": [None, "balanced"]},
-             {"model__max_leaf_nodes": [31], "model__min_samples_leaf": [40],
-              "model__class_weight": [None, "balanced"]},
-         ]),
-    ]
 
 
 def grouped_folds(train, labels):

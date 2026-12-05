@@ -2,6 +2,31 @@
 
 RetinaLab is a Python project for training and evaluating grouped machine-learning models on retinal study data. It uses patient-ID-disjoint splits and grouped cross-validation, creates exploratory plots, saves the selected preprocessing-and-model pipeline, evaluates it on a held-out test set, and provides a local browser-based prediction interface. Clinical datasets, trained checkpoints, and reports are not included.
 
+## Project structure
+
+```text
+ml-project/
+├── data/
+│   ├── dataset.csv             # local source dataset (ignored by Git)
+│   ├── Train.csv               # generated training split (ignored by Git)
+│   └── test.csv                # generated holdout split (ignored by Git)
+├── models/
+│   ├── __init__.py             # public model helpers
+│   ├── candidates.py           # classifier definitions and tuning grids
+│   ├── preprocessing.py        # imputation, encoding, and scaling
+│   └── best_model.joblib       # generated checkpoint (ignored by Git)
+├── results/                    # metrics, tables, and figures
+├── web/                        # browser GUI assets
+├── app.py                      # local GUI server
+├── data.py                     # shared schema and dataset utilities
+├── prepare_data.py             # clean source data and create grouped splits
+├── train.py                    # grouped CV, model selection, checkpoint saving
+├── test.py                     # held-out evaluation
+└── visualize.py                # EDA and evaluation figures
+```
+
+Only the generated checkpoint files are ignored inside `models/`; the Python model code is tracked. Root-level `Train.csv` and `test.csv` remain supported for older setups.
+
 ## Setup on Windows
 
 Use Python 3.12 and install the dependencies:
