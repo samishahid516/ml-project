@@ -7,4 +7,5 @@ __pycache__/
 /dataset/
 /models/best_model.joblib
 /models/best_model.tmp
+/reports/IEEE_ML_Project_Report.pdf
 

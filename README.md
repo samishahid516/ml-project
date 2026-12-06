@@ -1,6 +1,6 @@
 # ML Project
 
-RetinaLab is a Python project for training and evaluating grouped machine-learning models on retinal study data. It uses patient-ID-disjoint splits and grouped cross-validation, creates exploratory plots, saves the selected preprocessing-and-model pipeline, evaluates it on a held-out test set, and provides a local browser-based prediction interface. Clinical datasets, trained checkpoints, and reports are not included.
+RetinaLab is a Python project for training and evaluating grouped machine-learning models on retinal study data. It uses patient-ID-disjoint splits and grouped cross-validation, creates exploratory plots, saves the selected preprocessing-and-model pipeline, evaluates it on a held-out test set, and provides a local browser-based prediction interface. The IEEE Access double-column report is `IEEE_ML_Project_Report.pdf`; the clinical dataset and trained checkpoint are not included.
 
 ## Project structure
 
@@ -16,6 +16,8 @@ ml-project/
 │   ├── preprocessing.py        # imputation, encoding, and scaling
 │   └── best_model.joblib       # generated checkpoint (ignored by Git)
 ├── results/                    # metrics, tables, and figures
+├── screenshots/                # prediction and model-performance GUI captures
+├── IEEE_ML_Project_Report.pdf  # IEEE Access double-column report
 ├── web/                        # browser GUI assets
 ├── app.py                      # local GUI server
 ├── data.py                     # shared schema and dataset utilities
@@ -25,7 +27,10 @@ ml-project/
 └── visualize.py                # EDA and evaluation figures
 ```
 
-Only the generated checkpoint files are ignored inside `models/`; the Python model code is tracked. Root-level `Train.csv` and `test.csv` remain supported for older setups.
+The IEEE Access report includes the model-performance GUI screenshot as
+Fig. 10. Its cover uses a generic author label in the GitHub copy.
+
+The source implementation, including `train.py`, `test.py`, and `prepare_data.py`, is tracked in Git. Patient-level `data\Train.csv` and `data\test.csv`, the source dataset, and the fitted `models\best_model.joblib` checkpoint are intentionally excluded: the CSVs contain patient-level clinical/demographic data, and the checkpoint is derived from that private data. Generate the splits locally with `prepare_data.py`, then create the checkpoint with `train.py`. Root-level `Train.csv` and `test.csv` remain supported for older local setups.
 
 ## Setup on Windows
 
@@ -83,7 +88,7 @@ The `results/` folder contains grouped-validation and held-out evaluation metric
 
 ## GUI screenshots
 
-The screenshots show the blank prediction workspace and aggregate model-performance page:
+The refreshed screenshots show the blank prediction workspace and model-performance page for the current 27,641-row, 672-patient holdout:
 
 ![Prediction workspace](screenshots/prediction-workspace.png)
 
